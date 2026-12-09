@@ -1,0 +1,17 @@
+{
+  "name": {
+    "message": "QuickSearch"
+  },
+  "pluginDesc": {
+    "message": "Quickly switch between Google, Bing, Baidu, and custom search engines with a floating switcher, selection toolbar, and context menu."
+  },
+  "actionTitle": {
+    "message": "Switch search engine"
+  },
+  "commandSwitchPre": {
+    "message": "Switch to previous search engine"
+  },
+  "commandSwitchNext": {
+    "message": "Switch to next search engine"
+  }
+}

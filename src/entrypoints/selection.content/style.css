@@ -1,0 +1,169 @@
+:host {
+    all: initial;
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --sel-bg: rgba(255, 255, 255, 0.94);
+    --sel-border: rgba(23, 43, 58, 0.13);
+    --sel-ink: #172b3a;
+    --sel-muted: #5a6c7b;
+    --sel-accent: #2365dc;
+    --sel-hover: rgba(35, 101, 220, 0.1);
+    --sel-success: #1b996d;
+    --sel-success-soft: rgba(27, 153, 109, 0.15);
+    --sel-shadow: 0 10px 28px rgba(15, 28, 42, 0.16), 0 2px 6px rgba(15, 28, 42, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :host {
+        --sel-bg: rgba(26, 31, 38, 0.95);
+        --sel-border: rgba(255, 255, 255, 0.14);
+        --sel-ink: #e6edf3;
+        --sel-muted: #9aa7b4;
+        --sel-accent: #5897ff;
+        --sel-hover: rgba(255, 255, 255, 0.11);
+        --sel-success: #3fb984;
+        --sel-success-soft: rgba(63, 185, 132, 0.18);
+        --sel-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.sc-sel-bar {
+    pointer-events: auto;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 5px;
+    max-width: min(460px, calc(100vw - 24px));
+    background: var(--sel-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--sel-border);
+    border-radius: 11px;
+    box-shadow: var(--sel-shadow);
+    color: var(--sel-ink);
+    animation: sc-sel-pop 0.12s ease-out;
+}
+
+@keyframes sc-sel-pop {
+    from {
+        opacity: 0;
+        transform: translateY(4px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sc-sel-actions,
+.sc-sel-engines {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.sc-sel-engines {
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+}
+
+.sc-sel-engines::-webkit-scrollbar {
+    display: none;
+}
+
+.sc-sel-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sel-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.13s ease, color 0.13s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sc-sel-btn:hover {
+    background: var(--sel-hover);
+    color: var(--sel-accent);
+}
+
+.sc-sel-btn:active {
+    transform: scale(0.94);
+}
+
+.sc-sel-btn:focus-visible {
+    outline: 2px solid var(--sel-accent);
+    outline-offset: 1px;
+}
+
+.sc-sel-btn.is-copied {
+    background: var(--sel-success-soft);
+    color: var(--sel-success);
+}
+
+.sc-sel-btn-muted {
+    opacity: 0.65;
+}
+
+.sc-sel-btn-muted:hover {
+    opacity: 1;
+    color: #d44d42;
+    background: rgba(212, 77, 66, 0.12);
+}
+
+.sc-sel-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--sel-border);
+    margin: 0 3px;
+    flex-shrink: 0;
+}
+
+.sc-sel-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.sc-sel-icon img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    display: block;
+    border-radius: 3px;
+}
+
+.sc-sel-fallback {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--sel-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc-sel-bar {
+        animation: none;
+    }
+    .sc-sel-btn {
+        transition: none;
+    }
+}

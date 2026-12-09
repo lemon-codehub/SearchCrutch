@@ -1,0 +1,17 @@
+{
+  "name": {
+    "message": "便捷搜索"
+  },
+  "pluginDesc": {
+    "message": "在 Google、百度、必应等搜索引擎间快捷切换，支持划词悬浮搜索、右键搜索与搜索页切换条"
+  },
+  "actionTitle": {
+    "message": "点此切换搜索"
+  },
+  "commandSwitchPre": {
+    "message": "切换上一个搜索引擎"
+  },
+  "commandSwitchNext": {
+    "message": "切换下一个搜索引擎"
+  }
+}

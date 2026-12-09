@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'searchcrutch-browser-'));
-const extension = path.resolve(__dirname, '../src');
+const extension = path.resolve(__dirname, '../.output/chrome-mv3');
 const output = process.env.SCREENSHOT_DIR || profile;
 fs.mkdirSync(output, { recursive: true });
 const failures = [];
@@ -93,6 +93,11 @@ async function save(page) {
     await page.locator('[data-field="url"]').nth(1).fill('https://www.xiaohongshu.com/search_result?keyword=%s&type=51');
     await page.locator('.engine-row input[type="checkbox"]').nth(2).uncheck();
     await page.locator('#openInNewTab').check();
+    assert.equal(await page.locator('#enableContextMenu').isChecked(), true);
+    await page.locator('#enableContextMenu').uncheck();
+    assert.equal(await page.locator('#floatingSwitcherEnabled').isChecked(), true);
+    assert.equal(await page.locator('#floatingSwitcherMode [data-mode="dock"]').getAttribute('aria-checked'), 'true');
+    await page.locator('#floatingSwitcherMode [data-mode="capsule"]').click();
     // Native HTML drag gesture, including before/after insertion logic.
     const lastRow = page.locator('.engine-row').nth(3);
     const bounds = await lastRow.boundingBox();
@@ -102,6 +107,17 @@ async function save(page) {
     await save(page);
     assert.deepEqual((await saved(page)).searchEngines.map(engine => engine.name), await names(page));
     assert.equal((await saved(page)).settings.openInNewTab, true);
+    assert.equal((await saved(page)).settings.enableContextMenu, false);
+    const disabledMenu = await page.evaluate(async () => {
+        try { await chrome.contextMenus.update('search-selection', { enabled: true }); return true; }
+        catch { return false; }
+    });
+    assert.equal(disabledMenu, false, 'context menus should be removed when disabled');
+    await page.locator('#enableContextMenu').check();
+    await save(page);
+    assert.equal((await saved(page)).settings.enableContextMenu, true);
+    assert.equal((await saved(page)).settings.floatingSwitcherEnabled, true);
+    assert.equal((await saved(page)).settings.floatingSwitcherMode, 'capsule');
 
     // Keyboard sorting and reload preserve editable order across mixed builtin/custom rows.
     await page.locator('.drag-handle').last().focus();
@@ -165,6 +181,10 @@ async function save(page) {
     page = await options(id);
     assert.deepEqual(await names(page), ['小红书·自定义', '必应', 'Google', '小红书']);
     assert.equal((await saved(page)).settings.openInNewTab, true);
+    assert.equal((await saved(page)).settings.enableContextMenu, true);
+    assert.equal((await saved(page)).settings.floatingSwitcherEnabled, true);
+    assert.equal((await saved(page)).settings.floatingSwitcherMode, 'capsule');
+    assert.equal(await page.locator('#enableContextMenu').isChecked(), true);
     // Existing menu IDs must be restored after browser restart. Disabled index 1 stays absent.
     await page.waitForFunction(async () => {
         try { await chrome.contextMenus.update('search-0', { enabled: true }); return true; }
